@@ -1,0 +1,28 @@
+/* Layout is handled in styles.css (.split-layout, .split-left etc.) */
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(198, 40, 40, 0.06);
+  border: 1px solid rgba(198, 40, 40, 0.2);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  color: var(--error-color);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.error-banner-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--error-color);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

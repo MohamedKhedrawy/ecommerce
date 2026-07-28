@@ -1,0 +1,75 @@
+<div class="page-container">
+  <div class="header-section">
+    <h1 class="serif-font">Your Cart</h1>
+    <p class="text-secondary">Review your selected items before checkout.</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="cartItems.length === 0" class="empty-state">
+    <div class="glass-card empty-card">
+      <div class="empty-icon-wrap">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </div>
+      <h3>Your cart is empty</h3>
+      <p class="text-secondary">Looks like you haven't added anything to your cart yet.</p>
+      <a routerLink="/products" class="btn btn-primary browse-btn">Browse Products</a>
+    </div>
+  </div>
+
+  <!-- Cart Layout -->
+  <div *ngIf="cartItems.length > 0" class="cart-layout">
+    <div class="cart-items">
+      <div *ngFor="let item of cartItems" class="cart-item glass-card">
+        <div class="item-details">
+          <h3>{{ item.product.name }}</h3>
+          <p class="text-secondary text-sm">{{ item.product.description | slice:0:60 }}…</p>
+          <span class="unit-price text-secondary text-sm">{{ item.product.price | currency }} each</span>
+        </div>
+        <div class="item-actions">
+          <div class="stepper">
+            <button class="stepper-btn" (click)="decreaseQty(item.product.id, item.quantity)" [disabled]="item.quantity <= 1" aria-label="Decrease quantity">−</button>
+            <span class="stepper-count">{{ item.quantity }}</span>
+            <button class="stepper-btn" (click)="increaseQty(item.product.id, item.quantity)" aria-label="Increase quantity">+</button>
+          </div>
+          <span class="price">{{ item.product.price * item.quantity | currency }}</span>
+          <button class="remove-btn" (click)="removeFromCart(item.product.id)" aria-label="Remove item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path><path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary Sidebar -->
+    <div class="cart-summary glass-card">
+      <div class="summary-header">
+        <h3 class="serif-font">Order Summary</h3>
+        <span class="item-count-badge">{{ cartCount }} item{{ cartCount !== 1 ? 's' : '' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>{{ totalPrice | currency }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span class="free-badge">Free</span>
+      </div>
+      <hr class="divider">
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>{{ totalPrice | currency }}</span>
+      </div>
+      <a routerLink="/checkout" class="btn btn-primary checkout-btn">Proceed to Checkout</a>
+      <button class="clear-cart-btn" (click)="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+</div>

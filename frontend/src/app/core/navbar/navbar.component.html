@@ -1,0 +1,48 @@
+<nav class="navbar" [class.menu-open]="menuOpen">
+  <div class="nav-left">
+    <a routerLink="/products" class="nav-brand serif-font" aria-label="ShopEase home">ShopEase</a>
+  </div>
+
+  <div class="nav-center" [class.open]="menuOpen">
+    <a routerLink="/products" routerLinkActive="active" (click)="menuOpen = false">Catalogue</a>
+    <a routerLink="/profile" routerLinkActive="active" *ngIf="isLoggedIn$ | async" (click)="menuOpen = false">Profile</a>
+    <a routerLink="/admin" routerLinkActive="active" *ngIf="(isLoggedIn$ | async) && isAdmin" (click)="menuOpen = false">Admin</a>
+  </div>
+
+  <div class="nav-right">
+    <!-- Cart Icon -->
+    <a routerLink="/cart" class="icon-link cart-link" aria-label="Shopping cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span class="cart-badge" *ngIf="(cartCount$ | async)! > 0">{{ cartCount$ | async }}</span>
+    </a>
+
+    <!-- Auth -->
+    <div class="nav-auth">
+      <ng-container *ngIf="isLoggedIn$ | async; else loggedOut">
+        <button class="btn-text" (click)="logout()" aria-label="Log out">Logout</button>
+      </ng-container>
+      <ng-template #loggedOut>
+        <a routerLink="/login" class="btn-text">Login</a>
+      </ng-template>
+    </div>
+
+    <!-- Hamburger (mobile only) -->
+    <button
+      class="hamburger"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="hamburger-line" [class.open]="menuOpen"></span>
+      <span class="hamburger-line" [class.open]="menuOpen"></span>
+      <span class="hamburger-line" [class.open]="menuOpen"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu backdrop -->
+<div class="nav-backdrop" *ngIf="menuOpen" (click)="menuOpen = false"></div>

@@ -1,0 +1,145 @@
+<div class="page-container">
+  <div class="header-section">
+    <h1 class="serif-font">Admin Dashboard</h1>
+    <p class="text-secondary">Manage products and catalogue.</p>
+  </div>
+
+  <div class="admin-actions-bar">
+    <button class="btn btn-primary toggle-form-btn" (click)="toggleAddForm()">
+      {{ showAddForm ? 'Close Form' : 'Add New Product' }}
+    </button>
+  </div>
+
+  <!-- Add Product Form -->
+  <div *ngIf="showAddForm" class="add-product-form glass-card">
+    <h3 class="serif-font">New Product Details</h3>
+    <form (ngSubmit)="addProduct()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="name">Product Name <span class="text-error">*</span></label>
+          <input
+            type="text"
+            id="name"
+            class="form-control"
+            [(ngModel)]="newProduct.name"
+            name="name"
+            placeholder="Elegant Leather Journal"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" class="form-control" [(ngModel)]="newProduct.category" name="category">
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price ($) <span class="text-error">*</span></label>
+          <input
+            type="number"
+            id="price"
+            class="form-control"
+            [(ngModel)]="newProduct.price"
+            name="price"
+            min="0.01"
+            step="0.01"
+            placeholder="29.99"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="stock">Stock Quantity</label>
+          <input
+            type="number"
+            id="stock"
+            class="form-control"
+            [(ngModel)]="newProduct.stockQuantity"
+            name="stock"
+            min="0"
+            placeholder="15"
+          >
+        </div>
+      </div>
+
+      <div class="form-group mt-4">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          class="form-control textarea-control"
+          [(ngModel)]="newProduct.description"
+          name="description"
+          placeholder="Detailed description of the product essentials…"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="form-actions mt-6">
+        <button type="submit" class="btn btn-primary save-btn" [disabled]="isSaving">
+          {{ isSaving ? 'Saving…' : 'Save Product' }}
+        </button>
+        <button type="button" class="btn-cancel" (click)="toggleAddForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="text-center mt-6">
+    <p class="text-secondary">Loading products…</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error-text text-center mt-6">
+    {{ error }}
+  </div>
+
+  <!-- Products List Table -->
+  <div *ngIf="!isLoading && !error" class="glass-card table-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td class="col-id">#{{ product.id }}</td>
+          <td class="product-name col-name">
+            <span class="p-name">{{ product.name }}</span>
+            <span class="p-desc text-secondary text-sm">{{ product.description | slice:0:50 }}…</span>
+          </td>
+          <td class="col-category">
+            <span class="category-badge">{{ product.category || 'N/A' }}</span>
+          </td>
+          <td class="col-price">${{ product.price }}</td>
+          <td class="col-stock">
+            <span [class.low-stock]="product.stockQuantity < 5" [class.out-of-stock]="product.stockQuantity === 0">
+              {{ product.stockQuantity }}
+            </span>
+          </td>
+          <td class="col-actions">
+            <button class="delete-action-btn" (click)="deleteProduct(product.id)" aria-label="Delete product">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path><path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+              Delete
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="products.length === 0">
+          <td colspan="6" class="text-center empty-row">No products found in database.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

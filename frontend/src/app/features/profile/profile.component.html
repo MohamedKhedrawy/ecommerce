@@ -1,0 +1,75 @@
+<div class="page-container">
+  <div class="header-section">
+    <h1 class="serif-font">Your Profile</h1>
+    <p class="text-secondary">View your past orders and history.</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="skeleton-list">
+    <div *ngFor="let n of [1,2]" class="skeleton-card">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-line"></div>
+      <hr class="divider">
+      <div class="skeleton skeleton-item"></div>
+      <div class="skeleton skeleton-item"></div>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="state-message error-state">
+    <div class="state-icon">⚠</div>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="!isLoading && !error">
+    <!-- Empty State -->
+    <div *ngIf="orders.length === 0" class="empty-state">
+      <div class="glass-card empty-card">
+        <div class="empty-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <h3>No orders found</h3>
+        <p class="text-secondary">You haven't placed any orders yet.</p>
+        <a routerLink="/products" class="btn btn-primary browse-btn">Start Shopping</a>
+      </div>
+    </div>
+
+    <!-- Orders List -->
+    <div *ngIf="orders.length > 0" class="orders-list">
+      <div *ngFor="let order of orders" class="order-card glass-card">
+        <div class="order-header">
+          <div class="order-meta">
+            <div class="order-title-row">
+              <h3 class="serif-font">Order #{{ order.id }}</h3>
+              <span class="status-badge status-{{ order.status?.toLowerCase() || 'completed' }}">
+                {{ order.status || 'COMPLETED' }}
+              </span>
+            </div>
+            <p class="text-sm text-secondary">{{ order.orderDate | date:'medium' }}</p>
+          </div>
+          <div class="order-total">
+            <span class="text-xs text-secondary text-uppercase tracking-wider">Total</span>
+            <p class="price">{{ order.totalAmount | currency }}</p>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="order-items">
+          <div *ngFor="let item of order.items" class="order-item">
+            <span class="item-name-qty">
+              <span class="item-qty">{{ item.quantity }}×</span>
+              {{ item.productName }}
+            </span>
+            <span class="item-price">{{ item.priceAtPurchase * item.quantity | currency }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

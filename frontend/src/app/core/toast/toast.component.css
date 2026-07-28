@@ -1,0 +1,24 @@
+/* Styles are defined globally in styles.css (.toast-container, .toast) */
+
+.toast-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.15);
+}
+
+.toast-message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* Override to make the container element itself not capture pointer */
+:host {
+  display: contents;
+}

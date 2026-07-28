@@ -1,0 +1,81 @@
+<div class="split-layout">
+  <!-- Left Decorative Side -->
+  <div class="split-left">
+    <div class="brand-logo">ShopEase</div>
+    <div class="left-content">
+      <h1>Join us.<br>Shop the best.</h1>
+      <p class="left-tagline">Create your account and get access to thousands of curated products.</p>
+      <ul class="left-feature-list">
+        <li>Personalised recommendations</li>
+        <li>Track all your orders in one place</li>
+        <li>Exclusive member discounts</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Right Form Side -->
+  <div class="split-right">
+    <div class="auth-form-container" style="max-width: 480px;">
+      <div class="auth-header">
+        <h2>Create Account</h2>
+        <p class="text-secondary text-sm">Join us and start shopping.</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-row">
+          <div class="form-group half-width">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" formControlName="firstName" class="form-control" placeholder="John" autocomplete="given-name">
+          </div>
+          <div class="form-group half-width">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" formControlName="lastName" class="form-control" placeholder="Doe" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username <span class="text-error">*</span></label>
+          <input type="text" id="username" formControlName="username" class="form-control" placeholder="johndoe123" autocomplete="username">
+          <div *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid" class="error-text">
+            <span *ngIf="registerForm.get('username')?.errors?.['required']">Username is required</span>
+            <span *ngIf="registerForm.get('username')?.errors?.['minlength']">Minimum 3 characters</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email <span class="text-error">*</span></label>
+          <input type="email" id="email" formControlName="email" class="form-control" placeholder="john@example.com" autocomplete="email">
+          <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="error-text">
+            <span *ngIf="registerForm.get('email')?.errors?.['required']">Email is required</span>
+            <span *ngIf="registerForm.get('email')?.errors?.['email']">Must be a valid email</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password <span class="text-error">*</span></label>
+          <input type="password" id="password" formControlName="password" class="form-control" placeholder="Create a password" autocomplete="new-password">
+          <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="error-text">
+            <span *ngIf="registerForm.get('password')?.errors?.['required']">Password is required</span>
+            <span *ngIf="registerForm.get('password')?.errors?.['minlength']">Minimum 6 characters</span>
+          </div>
+        </div>
+
+        <!-- Error Banner -->
+        <div *ngIf="errorMessage" class="error-banner">
+          <span class="error-banner-icon">!</span>
+          {{ errorMessage }}
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-6" [disabled]="isSubmitting" id="registerSubmitBtn">
+          {{ isSubmitting ? 'Creating account…' : 'Create Account' }}
+        </button>
+
+        <div class="text-center mt-6 text-sm text-secondary">
+          Already have an account? <a routerLink="/login" class="text-primary">Sign in</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

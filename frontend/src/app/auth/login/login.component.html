@@ -1,0 +1,73 @@
+<div class="split-layout">
+  <!-- Left Decorative Side -->
+  <div class="split-left">
+    <div class="brand-logo">ShopEase</div>
+    <div class="left-content">
+      <h1>Shop smarter.<br>Live better.</h1>
+      <p class="left-tagline">Premium goods, curated for your lifestyle. Fast delivery, easy returns.</p>
+      <ul class="left-feature-list">
+        <li>Thousands of premium products</li>
+        <li>Secure, fast checkout</li>
+        <li>Free returns within 30 days</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Right Form Side -->
+  <div class="split-right">
+    <div class="auth-form-container">
+      <div class="auth-header">
+        <h2>Welcome back</h2>
+        <p class="text-secondary text-sm">Sign in to your account to continue.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            class="form-control"
+            placeholder="Enter your username"
+            autocomplete="username"
+          >
+          <div *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid" class="error-text">
+            Username is required
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          >
+          <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="error-text">
+            Password is required
+          </div>
+        </div>
+
+        <!-- Inline auth error -->
+        <div *ngIf="errorMessage" class="error-banner">
+          <span class="error-banner-icon">!</span>
+          {{ errorMessage }}
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-6" [disabled]="isSubmitting" id="loginSubmitBtn">
+          {{ isSubmitting ? 'Signing in…' : 'Sign In' }}
+        </button>
+
+        <div class="text-center mt-6 text-sm text-secondary">
+          Don't have an account? <a routerLink="/register" class="text-primary">Sign up</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
