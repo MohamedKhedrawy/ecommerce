@@ -6,8 +6,9 @@ This is a robust, clean-architecture Spring Boot backend application built for a
 
 *   **Clean Layered Architecture:** Follows strict Model-Repository-Service-Controller segregation.
 *   **Security (JWT & RBAC):** Stateless authentication. `USER` can browse products and place orders, while `ADMIN` can manage products and view all system orders.
-*   **Data Integrity:** Implements snapshots for historical pricing in `OrderItem` and fully `@Transactional` methods for order placement to prevent overselling stock.
-*   **Validation & Error Handling:** Fully utilizes Java Bean Validation on all Request DTOs and provides clean, JSON-formatted error messages globally via `@RestControllerAdvice`.
+*   **Data Integrity:** Implements snapshots for historical pricing in `OrderItem` and fully `@Transactional` methods for order placement. Uses `CascadeType.REMOVE` to ensure database integrity during product deletion.
+*   **Validation & Error Handling:** Fully utilizes Java Bean Validation on all Request DTOs and provides clean, JSON-formatted error messages globally via `@RestControllerAdvice` (including `DataIntegrityViolationException`).
+*   **Responsive UI:** Angular 18 frontend with reactive state, smooth anchor scrolling, and targeted toast error handling for admin actions.
 *   **Secure Models:** Entity models are heavily encapsulated. Only Data Transfer Objects (DTOs) are passed over the network, ensuring zero exposure of sensitive data like password hashes.
 
 ## 📖 Documentation & Architecture

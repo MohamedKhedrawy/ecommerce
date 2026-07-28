@@ -52,6 +52,18 @@ The application implements a strict layered architecture pattern to enforce sepa
 *   **Implementation:** OpenAPI 3.0 specification generated dynamically via `springdoc-openapi-starter-webmvc-ui`.
 *   **Rationale:** Provides an interactive, self-updating Swagger UI. This eliminates the operational overhead of maintaining static API documentation and offers consumers a reliable contract for integration.
 
+### I. Database Schema & Data Types
+*   **Implementation:** Enums like `OrderStatus` are mapped as `VARCHAR` rather than strict database `ENUM` types.
+*   **Rationale:** Prevents rigid schema constraints (e.g., `Data truncated for column`) when enum values evolve in the Java codebase, allowing safe, code-driven state management (like defaulting orders to `COMPLETED`).
+
+### J. Foreign Key & Deletion Policies
+*   **Implementation:** The `Product` entity uses `cascade = CascadeType.REMOVE` on its `orderItems` collection.
+*   **Rationale:** Allows administrators to seamlessly delete products from the catalog. Cascading the deletion automatically cleans up orphaned `order_item` records to prevent foreign key constraint violations during deletion.
+
+### K. Exception Handling Enhancements
+*   **Implementation:** `DataIntegrityViolationException` is explicitly caught in the `GlobalExceptionHandler` to return a `409 Conflict`.
+*   **Rationale:** Prevents generic 500 internal server errors when database constraints are violated. The frontend intercepts this to display precise error messages instead of falling back to generic permission warnings.
+
 ---
 
 ## 3. Frontend Architecture
@@ -78,3 +90,23 @@ The application's frontend is built with Angular 18, employing standalone compon
 *   **Implementation:** The application implements standard e-commerce routes (`/products`, `/cart`, `/checkout`, `/profile`, `/admin`).
 *   **Rationale:** Provides a complete end-to-end shopping experience. The `CartService` manages local shopping cart state utilizing an RxJS `BehaviorSubject` to broadcast cart updates across components.
 *   **Security:** Protected routes (`/checkout`, `/profile`, `/admin`) manually attach the `auth_token` stored in `localStorage` to authorization headers via dedicated HTTP services (`OrderService`, `ProductService`), enforcing the backend RBAC constraints at the HTTP layer.
+
+### F. Client-Side Stock Validation
+*   **Implementation:** `CartService.addToCart()` and `updateQuantity()` validate requested quantity against `product.stockQuantity` before updating cart state. Both methods return a result object (`{ success, message }`) consumed by components.
+*   **Rationale:** Prevents the cart from silently exceeding available stock before a request ever reaches the backend, reducing failed checkout attempts.
+
+### G. Toast Notifications
+*   **Implementation:** A `ToastService` broadcasts messages consumed by a global `ToastComponent`. All cart mutations, checkout results, and admin actions trigger contextual success or error toasts.
+*   **Rationale:** Provides immediate, non-blocking feedback on user actions without navigating away from the current view.
+
+### H. Admin Product Management
+*   **Implementation:** The `/admin` route includes an inline "Add Product" form and per-row "Delete" actions. Delete errors surface the exact backend message (e.g., foreign key conflicts) rather than a generic permissions warning.
+*   **Rationale:** Admin can manage the full product catalog. Error propagation from the backend (`err.error.message`) gives actionable context directly in the UI.
+
+### I. Checkout & Order Placement
+*   **Implementation:** `CheckoutComponent` constructs an `OrderRequest` payload from `CartService` state and posts it to `/api/orders` with the JWT `Authorization` header. On success, the cart is cleared.
+*   **Bug fixed:** Orders defaulted to `COMPLETED` status both in the `OrderService` builder and the `Order` entity `@Builder.Default`, replacing the previous `PENDING` default that caused a `Data truncated` SQL error due to a mismatched database `ENUM` constraint.
+
+### J. Smooth Anchor Scrolling
+*   **Implementation:** The "SHOP NOW" hero button on the products page calls `scrollToProducts()` which uses `scrollIntoView({ behavior: 'smooth' })` to scroll to `#products-section`.
+*   **Rationale:** Angular's router intercepts bare hash links; a programmatic scroll ensures reliable cross-browser behaviour within the SPA.
